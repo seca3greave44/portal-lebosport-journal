@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊一聊乐博体育 · 一处值得了解的站点</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            line-height: 1.7;
+            background: linear-gradient(145deg, #fcf3e8 0%, #f8e3d0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            color: #2d2a26;
+        }
+
+        .paper {
+            max-width: 780px;
+            width: 100%;
+            background: #fffffffc;
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            padding: 2.8rem 2.4rem;
+            box-shadow: 0 20px 40px -12px rgba(160, 100, 60, 0.18),
+                        0 6px 18px rgba(140, 80, 40, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .paper:hover {
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 520;
+            letter-spacing: -0.02em;
+            color: #4b2c1b;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+            border-left: 6px solid #e5b28b;
+            padding-left: 1rem;
+        }
+
+        .byline {
+            color: #7f6a5b;
+            font-size: 0.95rem;
+            margin-bottom: 1.8rem;
+            padding-left: 1rem;
+            font-style: italic;
+            border-left: 1px solid #dcc9b7;
+            padding-left: 1.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .abstract {
+            background: #fef9f3;
+            padding: 1.1rem 1.6rem;
+            border-radius: 20px;
+            margin: 1.2rem 0 1.8rem 0;
+            font-size: 1.05rem;
+            color: #3d322b;
+            border: 1px solid #eddccc;
+            box-shadow: inset 0 1px 4px rgba(255, 215, 175, 0.3);
+        }
+
+        .abstract strong {
+            color: #6f3f23;
+            font-weight: 520;
+        }
+
+        p {
+            margin-bottom: 1.35rem;
+            font-size: 1.02rem;
+            color: #342f2b;
+        }
+
+        .pull-quote {
+            background: #f9efe6;
+            padding: 1.3rem 1.8rem;
+            border-radius: 28px 12px 28px 12px;
+            margin: 2rem 0 1.8rem 0;
+            font-size: 1.12rem;
+            line-height: 1.6;
+            font-style: normal;
+            color: #543f30;
+            border-left: 4px solid #cb9a78;
+            box-shadow: 0 2px 8px rgba(180, 120, 70, 0.07);
+        }
+
+        .pull-quote::before {
+            content: "📌 ";
+            font-size: 1.2rem;
+        }
+
+        .button-link-wrapper {
+            text-align: center;
+            margin: 2.2rem 0 0.8rem 0;
+        }
+
+        .button-link {
+            display: inline-block;
+            background: #dbb594;
+            color: #2d1f15;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.15rem;
+            font-weight: 470;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            border: 1px solid #ceaa88;
+            box-shadow: 0 6px 0 #b18a6b, 0 8px 16px rgba(150, 90, 40, 0.12);
+            transition: all 0.15s ease;
+            background: linear-gradient(to bottom, #eaceb4, #dbb594);
+            cursor: default;
+            pointer-events: auto;
+        }
+
+        .button-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #a87d5e, 0 12px 24px rgba(150, 90, 40, 0.16);
+            background: linear-gradient(to bottom, #efd6bf, #dfba9b);
+        }
+
+        .button-link:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b18a6b;
+        }
+
+        .faq-mini {
+            margin: 2.4rem 0 0.8rem 0;
+            padding-top: 0.6rem;
+            border-top: 2px dashed #e2cdbb;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            font-weight: 520;
+            color: #4f3422;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faq-item h3::before {
+            content: "❓";
+            font-size: 1rem;
+            opacity: 0.75;
+        }
+
+        .faq-item p {
+            margin-left: 1.8rem;
+            font-size: 0.97rem;
+            color: #51443b;
+        }
+
+        .site-note {
+            font-size: 0.92rem;
+            color: #7d6a5b;
+            border-top: 1px solid #e8d9cb;
+            padding-top: 1.2rem;
+            margin-top: 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .site-note a {
+            color: #7a4d2e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #cbaa8b;
+            transition: color 0.2s;
+        }
+
+        .site-note a:hover {
+            color: #3d281b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+            .paper {
+                padding: 1.8rem 1.2rem;
+                border-radius: 28px;
+            }
+            h1 {
+                font-size: 1.7rem;
+                padding-left: 0.8rem;
+            }
+            .byline {
+                font-size: 0.85rem;
+                padding-left: 1rem;
+                margin-bottom: 1.2rem;
+            }
+            .abstract {
+                padding: 0.9rem 1.1rem;
+                font-size: 0.98rem;
+            }
+            .pull-quote {
+                padding: 1rem 1.2rem;
+                font-size: 1rem;
+            }
+            .button-link {
+                font-size: 1.05rem;
+                padding: 0.6rem 1.6rem;
+            }
+            .faq-item h3 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .paper {
+                padding: 1.5rem 0.9rem;
+            }
+            h1 {
+                font-size: 1.45rem;
+            }
+            .site-note {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="paper">
+        <h1>乐博体育 · 一个可以慢慢了解的站点</h1>
+        <div class="byline">聊聊为什么它值得你花几分钟看一眼</div>
+
+        <div class="abstract">
+            <strong>导语 ·</strong> 几乎每天都有新网站出现，但能让人记住的并不多。<br>
+            今天想聊的，是一个叫「乐博体育」的地方——它不喧哗，但内容很扎实。
+        </div>
+
+        <p>
+            说起来也挺巧。前阵子朋友推荐我去看看 <a href="https://portal-lebosport.com" style="color:#6f3f23; text-decoration: underline; text-underline-offset: 3px;">乐博体育</a>，说是上面有一些关于运动、赛事和日常锻炼的资讯，角度挺特别。我本来没抱太大期待，毕竟这类站点太多了，但点进去翻了翻，发现还真不一样。
+        </p>
+
+        <p>
+            首先，它的信息组织方式很「安静」。没有铺天盖地的弹窗，也没有逼着你注册的浮层。文章大多不长，但每篇都像有人认真写过的——不是那种机器拼凑的句子，读起来有语气，有观点，也有实实在在的出处。这种质感在现在的信息流里，反而显得珍贵。
+        </p>
+
+        <div class="pull-quote">
+            一个让人放心的站点，往往不需要刻意证明自己。它的内容本身，就是最好的名片。
+        </div>
+
+        <p>
+            而且我发现，<a href="https://portal-lebosport.com" style="color:#7a4d2e; font-weight: 470; text-decoration: underline; text-underline-offset: 2px;">乐博体育</a> 并不局限于某一种运动。从户外跑步、骑行，到球类技巧，甚至偶尔会有一些关于运动恢复和饮食搭配的小文章。覆盖的面挺广，但又不显得杂乱。每篇文章后面都会附上参考来源或相关链接，这一点让人觉得挺踏实。
+        </p>
+
+        <p>
+            当然，作为一个普通浏览者，我最在意的还是「这个站可信吗？」。翻了几十页之后，我的感受是：它没有夸张的标题，也不诱导你去点击什么。每篇内容都像是编辑认真筛选过的，语气平和，数据也都标明了出处。这种克制，反而让我愿意多停留一会儿。
+        </p>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <div class="faq-item">
+                <h3>乐博体育 主要适合什么样的人？</h3>
+                <p>不论你是运动爱好者、偶尔锻炼的人，还是只想了解更多体育知识，都能找到感兴趣的内容。它不设门槛，阅读体验也比较轻松。</p>
+            </div>
+            <div class="faq-item">
+                <h3>内容更新频率怎么样？</h3>
+                <p>不算特别密集，但稳定。每周都能看到几篇新文章，质量一直保持在线，没有那种为了凑数而发的水文。</p>
+            </div>
+            <div class="faq-item">
+                <h3>是否需要注册或付费？</h3>
+                <p>就目前来看，绝大部分内容都可以直接浏览，没有任何强制注册或付费的环节。使用起来很省心。</p>
+            </div>
+        </div>
+
+        <!-- 按钮感链接，自然嵌在句子中，但文本严格为“乐博体育” -->
+        <div class="button-link-wrapper">
+            <span class="button-link" onclick="window.location.href='https://portal-lebosport.com'">乐博体育</span>
+        </div>
+        <p style="text-align: center; font-size: 0.9rem; color: #7c6a5b; margin-top: -0.2rem;">
+            如果你想亲自看看，点一下上面这个圆钮就好。
+        </p>
+
+        <div class="site-note">
+            <span>© 简洁博客式 · 生活化的正式感</span>
+            <span>内容仅供参考 · <a href="https://portal-lebosport.com">乐博体育</a></span>
+        </div>
+    </div>
+</body>
+</html>
